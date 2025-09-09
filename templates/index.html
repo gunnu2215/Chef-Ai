@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Recipe Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>👨‍🍳 Chef AI 🍳</h1>
+  
+  <form method="POST">
+      <input type="text" name="ingredients" placeholder="Enter ingredients..." required>
+      <button type="submit">Generate Recipe</button>
+  </form>
+
+  {% if recipe %}
+  <div class="recipe-card">
+      <h2>{{ recipe.title }}</h2>
+      
+      {% if recipe.ingredients %}
+      <h3>Ingredients:</h3>
+      <ul>
+          {% for ing in recipe.ingredients %}
+          <li>{{ ing }}</li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if recipe.method %}
+      <h3>Method:</h3>
+      <ol>
+          {% for step in recipe.method %}
+          <li>{{ step }}</li>
+          {% endfor %}
+      </ol>
+      {% endif %}
+  </div>
+  {% endif %}
+</body>
+</html>
